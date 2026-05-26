@@ -1,0 +1,82 @@
+:root{
+    --bg:#0f1724;
+    --card:#13304f;
+    --accent:rgba(211,0,0,1);
+    --m uted:#94a3b8;
+    --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:system-ui,Segoe UI,Roboto,Arial;
+    background:linear-gradient(180deg,#071024 0%, #0b1220 100%);
+    color:#e6eef6;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+}
+.game{
+    position:relative;
+    width:100%;
+    max-width:520px;
+    background:var(--card);
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 6px 30px rgba(19, 29, 74, 0.6);
+    z-index:1;
+}
+h1{margin:0 0 16px 0; font-size:20px; text-align:center}
+.scoreboard{display:flex;gap:12px;justify-content:space-between;margin-bottom:18px}
+.score{background:var(--glass);padding:10px;border-radius:8px;text-align:center;flex:1}
+.score strong{display:block;color:var(--muted);font-size:12px}
+.score div{font-size:20px;margin-top:6px}
+.choices{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.choice-btn{flex:1;background:linear-gradient(180deg,rgba(206, 31, 31, 0.02),transparent);border:1px solid rgba(33, 8, 5, 0.06);padding:12px;border-radius:8px;color:inherit;font-size:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.choice-btn span{font-size:12px;color:var(--muted)}
+.choice-btn:active{transform:translateY(2px)}
+.result{background:var(--glass);padding:12px;border-radius:8px;text-align:center;margin-bottom:12px}
+#round-text{font-weight:600}
+.round-choices{display:flex;gap:18px;justify-content:center;margin-top:8px;color:var(--muted);font-size:14px}
+.controls{display:flex;justify-content:center}
+#reset{background:transparent;border:1px solid rgba(255, 255, 255, 0.229);padding:8px 12px;border-radius:8px;color:var(--muted);cursor:pointer}
+
+@media (max-width:420px){
+    .choices{flex-direction:column}
+}
+
+img{display:block;max-width:100%;height:auto}
+
+/* Background animated overlay */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(40, 29, 199, 0.862), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(27, 48, 209, 0.988), transparent 16%);
+    filter: blur(18px);
+    transform-origin:50% 50%;
+    animation: floatBG 14s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes floatBG{
+    0%{transform: translateY(0) rotate(0deg)}
+    50%{transform: translateY(-6%) rotate(180deg)}
+    100%{transform: translateY(0) rotate(360deg)}
+}
+
+/* Score pulse animation */
+@keyframes scorePulse{
+    0%{transform:scale(1); box-shadow:0 0 0 rgba(109,211,176,0)}
+    50%{transform:scale(1.12); box-shadow:0 8px 26px rgba(109,211,176,0.18)}
+    100%{transform:scale(1); box-shadow:0 0 0 rgba(109,211,176,0)}
+}
+.score.pulse{animation:scorePulse 420ms ease forwards}
+
+/* small color flash for the number */
+.score div{transition:color 220ms ease}
+.score.pulse div{color:var(--accent)}
